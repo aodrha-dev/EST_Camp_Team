@@ -13,7 +13,7 @@
         바꿔 보기 (고치고 저장한 뒤 새로 고침)
         1. 1fr auto 1fr 을 auto auto auto 로 바꾼다. 로고가 어디로 갈까?
         2. grid-template-areas 의 순서를 "logo menu user" 로 바꾼다.
-        3. justify-content: flex-end 를 지운다.
+        3. text-align: right 를 지운다.
         4. 창 너비를 832px 보다 줄여 본다.
     -->
     <style>
@@ -43,8 +43,7 @@
 
             .user {
                 grid-area: user;
-                display: flex;
-                justify-content: flex-end;
+                text-align: right;
             }
         }
 

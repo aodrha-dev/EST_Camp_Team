@@ -22,6 +22,10 @@
         text-align: left;
     }
 
+    th {
+        white-space: nowrap; // 매장 이름이 두 줄로 나뉘지 않게 한다.
+    }
+
     thead th {
         background-color: a.$color-pale;
     }

@@ -8,14 +8,14 @@
     padding-bottom: a.space(10);
 }
 
-// 눈에 안 보이는 표시점. 고정된 머리글에 가리지 않게 조금 위에 둔다.
+// 눈에 안 보이는 표시점. 머리글 높이만큼 위에서 시작해, 탭이 머리글에 가리지 않는다.
 .menu__anchor {
     position: absolute;
-    top: -(a.$header-small + 16px);
-    left: 0;
+    bottom: 100%;
+    height: a.$header-small + 16px;
 
     @include a.from(a.$desktop) {
-        top: -(a.$header-large + 16px);
+        height: a.$header-large + 16px;
     }
 }
 

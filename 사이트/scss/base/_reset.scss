@@ -7,6 +7,9 @@
 }
 
 body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
     margin: 0;
     // 머리글이 fixed 라서 그 높이만큼 본문을 내린다.
     padding-top: a.$header-small;
@@ -15,6 +18,11 @@ body {
     @include a.from(a.$desktop) {
         padding-top: a.$header-large;
     }
+}
+
+// 내용이 짧은 페이지에서도 바닥글이 화면 맨 아래에 오도록, 남는 높이를 본문이 채운다.
+main {
+    flex-grow: 1;
 }
 
 h1,

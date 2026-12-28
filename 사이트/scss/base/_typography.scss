@@ -18,3 +18,11 @@ h3 {
 a {
     color: inherit;
 }
+
+// 칸이 좁으면 span 으로 묶은 말이 통째로 다음 줄로 내려간다.
+h2 span,
+h3 span,
+p span,
+td span {
+    display: inline-block;
+}

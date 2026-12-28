@@ -6,8 +6,13 @@
     left: 0;
     z-index: 10;
     width: 100%;
+    height: a.$header-small;
     border-bottom: 1px solid a.$color-line;
     background-color: a.$color-white;
+
+    @include a.from(a.$desktop) {
+        height: a.$header-large;
+    }
 }
 
 // 메뉴 - 로고 - 로그인 순서. 양쪽이 1fr 로 같아서 로고가 가운데에 온다.
@@ -16,11 +21,7 @@
     grid-template-columns: 1fr auto 1fr;
     grid-template-areas: "menu logo user";
     align-items: center;
-    height: a.$header-small - 1px;
-
-    @include a.from(a.$desktop) {
-        height: a.$header-large - 1px;
-    }
+    height: 100%;
 }
 
 .header__logo {
@@ -134,13 +135,11 @@
 
 .header__user {
     grid-area: user;
-    display: flex;
-    justify-content: flex-end;
-    gap: a.space(3);
     font-size: .875rem;
+    text-align: right;
 
     a {
-        padding: a.space(1.25) 0;
+        padding: a.space(1.75) 0;
         text-decoration: none;
 
         &:hover {
@@ -152,8 +151,9 @@
 // 좁은 화면에서는 로그인만 보인다. 회원가입은 로그인 페이지에서 갈 수 있다.
 .header__join {
     display: none;
+    margin-left: a.space(2.5);
 
     @include a.from(a.$desktop) {
-        display: block;
+        display: inline-block;
     }
 }

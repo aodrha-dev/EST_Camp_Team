@@ -40,6 +40,7 @@
     color: a.$color-point;
     font-weight: 700;
     text-align: center;
+    white-space: pre-line; // data-message 에서 줄을 바꾼 곳이 그대로 보인다.
 }
 
 .form__link {
