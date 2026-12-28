@@ -1,0 +1,11 @@
+# 이 docker 폴더만 있으면 된다. docker 폴더 안에서 실행한다.
+#   만들고 켜기: docker compose up -d --build
+#   보기:        http://localhost:8090  (같은 와이파이의 다른 기기는 http://이 컴퓨터의 IP:8090)
+#   끄기:        docker compose down
+name: cafe
+services:
+  web:
+    build: .
+    ports:
+      - "8090:80" # 8090 을 이미 쓰고 있으면 앞 숫자만 바꾼다
+    restart: unless-stopped

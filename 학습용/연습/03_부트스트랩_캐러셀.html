@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>저절로 넘어가는 배너</title>
+
+    <!-- 우리가 쓴 style 이 이기도록 Bootstrap 을 먼저 불러온다. -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+
+    <!--
+        원본: index.html
+        핵심: JavaScript 를 쓰지 않고 data-bs-* 속성만 적으면 Bootstrap 이 움직인다.
+
+        바꿔 보기 (고치고 저장한 뒤 새로 고침)
+        1. data-bs-ride 를 지운다. 저절로 넘어갈까?
+        2. active 를 지운다. 무엇이 보일까?
+        3. data-bs-target 을 #abc 로 바꾼다. 단추가 될까?
+        4. 맨 아래 script 줄을 지운다. 무엇이 멈출까?
+    -->
+    <style>
+        .slide-box {
+            padding: 80px 24px;
+            text-align: center;
+        }
+
+        .mint {
+            background-color: #a8d8c8;
+        }
+
+        .peach {
+            background-color: #fbdccb;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>저절로 넘어가는 배너</h1>
+    <!-- id="hero" 와 아래 data-bs-target="#hero" 가 짝이다. -->
+    <section class="carousel slide" id="hero" data-bs-ride="carousel" aria-label="연습 배너">
+        <div class="carousel-inner">
+            <!-- 처음 보일 한 장에만 active 를 붙인다. -->
+            <div class="carousel-item slide-box mint active">첫 번째 배너</div>
+            <div class="carousel-item slide-box peach">두 번째 배너</div>
+        </div>
+    </section>
+
+    <button type="button" data-bs-target="#hero" data-bs-slide="prev">이전</button>
+    <button type="button" data-bs-target="#hero" data-bs-slide="next">다음</button>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+</body>
+
+</html>

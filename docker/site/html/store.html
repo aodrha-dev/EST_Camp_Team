@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="카페이름 매장의 주소와 영업시간입니다.">
+    <title>매장 찾기 | 카페이름</title>
+
+    <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="../css/index.css">
+</head>
+
+<body>
+    <!-- 머리글: 모든 페이지가 같다 -->
+    <header class="header">
+        <div class="wrap header__inner">
+            <p class="header__logo"><a href="../index.html">카페이름</a></p>
+
+            <!-- 휴대폰 메뉴: 체크하면 아래 nav 가 열린다 -->
+            <input class="header__check visually-hidden" type="checkbox" id="menuToggle">
+            <label class="header__toggle" for="menuToggle"><span class="header__icon"></span>메뉴</label>
+
+            <nav class="header__nav" aria-label="주요 메뉴">
+                <ul>
+                    <li><a href="./menu.html">메뉴</a></li>
+                    <li><a href="./md.html">MD 상품</a></li>
+                    <li><a href="./brand.html">브랜드 소개</a></li>
+                    <li><a class="is-active" href="./store.html">매장 찾기</a></li>
+                </ul>
+            </nav>
+
+            <div class="header__user">
+                <a href="./login.html">로그인</a>
+                <a class="header__join" href="./join.html">회원가입</a>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <div class="wrap title">
+            <h1>매장 찾기</h1>
+            <p>가까운 매장의 주소와 영업시간을 확인하세요.</p>
+        </div>
+
+        <div class="wrap store">
+            <table class="store__table">
+                <caption>매장 목록 (화면을 보여 주기 위한 예시입니다)</caption>
+                <thead>
+                    <tr>
+                        <th scope="col">매장</th>
+                        <th scope="col">주소</th>
+                        <th scope="col">영업시간</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <th scope="row">중앙역점</th>
+                        <td>예시시 중앙구 역앞로 1</td>
+                        <td>08:00 ~ 22:00</td>
+                    </tr>
+                    <tr>
+                        <th scope="row">시청점</th>
+                        <td>예시시 중앙구 시청로 20</td>
+                        <td>07:30 ~ 21:00</td>
+                    </tr>
+                    <tr>
+                        <th scope="row">대학로점</th>
+                        <td>예시시 북구 대학로 35</td>
+                        <td>09:00 ~ 23:00</td>
+                    </tr>
+                    <tr>
+                        <th scope="row">공원점</th>
+                        <td>예시시 남구 공원길 7</td>
+                        <td>10:00 ~ 21:00</td>
+                    </tr>
+                    <tr>
+                        <th scope="row">바닷가점</th>
+                        <td>예시시 동구 해안로 112</td>
+                        <td>10:00 ~ 22:00</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </main>
+
+    <!-- 바닥글: 모든 페이지가 같다 -->
+    <footer class="footer">
+        <div class="wrap footer__inner">
+            <div>
+                <p class="footer__name">카페이름</p>
+                <address>주소와 전화번호는 정해지면 적습니다.</address>
+                <p><small>프론트엔드 18기 팀 프로젝트로 만든 가상의 카페입니다.</small></p>
+            </div>
+            <ul class="footer__links">
+                <li><a href="./brand.html#franchise">가맹 안내</a></li>
+                <li><a href="./store.html">매장 찾기</a></li>
+                <li><a href="./login.html">로그인</a></li>
+                <li><a href="./join.html">회원가입</a></li>
+            </ul>
+        </div>
+    </footer>
+</body>
+
+</html>

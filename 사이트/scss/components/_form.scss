@@ -1,0 +1,48 @@
+@use "../abstracts" as a;
+
+.form {
+    width: min(100%, 420px);
+    margin: 0 auto a.space(3);
+}
+
+.form__group {
+    margin-bottom: a.space(2.5);
+
+    label {
+        display: block;
+        margin-bottom: a.space(.5);
+        font-weight: 700;
+    }
+
+    input {
+        width: 100%;
+        padding: a.space(1.5) a.space(2);
+        border: 1px solid a.$color-text;
+        border-radius: a.space(1);
+        background-color: a.$color-white;
+        color: a.$color-dark;
+    }
+}
+
+.form__help {
+    color: a.$color-text;
+    font-size: .875rem;
+}
+
+.form__button {
+    width: 100%;
+}
+
+// script.js 가 안내 글을 넣는 자리
+.form__message {
+    min-height: 3.4em;
+    margin-top: a.space(2);
+    color: a.$color-point;
+    font-weight: 700;
+    text-align: center;
+}
+
+.form__link {
+    margin-bottom: a.space(10);
+    text-align: center;
+}

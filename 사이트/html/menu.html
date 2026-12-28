@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="카페이름의 커피, 스무디, 티, 사이드, 빙수, 케이크 메뉴입니다.">
+    <title>메뉴 | 카페이름</title>
+
+    <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="../css/index.css">
+</head>
+
+<body>
+    <!-- 머리글: 모든 페이지가 같다 -->
+    <header class="header">
+        <div class="wrap header__inner">
+            <p class="header__logo"><a href="../index.html">카페이름</a></p>
+
+            <!-- 휴대폰 메뉴: 체크하면 아래 nav 가 열린다 -->
+            <input class="header__check visually-hidden" type="checkbox" id="menuToggle">
+            <label class="header__toggle" for="menuToggle"><span class="header__icon"></span>메뉴</label>
+
+            <nav class="header__nav" aria-label="주요 메뉴">
+                <ul>
+                    <li><a class="is-active" href="./menu.html">메뉴</a></li>
+                    <li><a href="./md.html">MD 상품</a></li>
+                    <li><a href="./brand.html">브랜드 소개</a></li>
+                    <li><a href="./store.html">매장 찾기</a></li>
+                </ul>
+            </nav>
+
+            <div class="header__user">
+                <a href="./login.html">로그인</a>
+                <a class="header__join" href="./join.html">회원가입</a>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <div class="wrap title">
+            <div class="title__picture">
+                <img src="../image/coffee_latte.png" alt="">
+                <img src="../image/cake_strawberry.png" alt="">
+            </div>
+            <h1>메뉴</h1>
+            <p>오늘 먹고 싶은 메뉴를 골라 보세요.</p>
+        </div>
+
+        <div class="wrap menu">
+            <!-- 탭이 가리키는 표시점: 주소가 #coffee 이면 커피만 보인다 (CSS :target) -->
+            <span class="menu__anchor" id="all"></span>
+            <span class="menu__anchor menu__anchor--filter" id="coffee"></span>
+            <span class="menu__anchor menu__anchor--filter" id="smoothie"></span>
+            <span class="menu__anchor menu__anchor--filter" id="tea"></span>
+            <span class="menu__anchor menu__anchor--filter" id="side"></span>
+            <span class="menu__anchor menu__anchor--filter" id="bingsu"></span>
+            <span class="menu__anchor menu__anchor--filter" id="cake"></span>
+
+            <nav class="tabs" aria-label="메뉴 분류">
+                <a class="tabs__link tabs__link--all" href="#all">전체</a>
+                <a class="tabs__link tabs__link--coffee" href="#coffee">커피</a>
+                <a class="tabs__link tabs__link--smoothie" href="#smoothie">스무디</a>
+                <a class="tabs__link tabs__link--tea" href="#tea">티</a>
+                <a class="tabs__link tabs__link--side" href="#side">사이드</a>
+                <a class="tabs__link tabs__link--bingsu" href="#bingsu">빙수</a>
+                <a class="tabs__link tabs__link--cake" href="#cake">케이크</a>
+            </nav>
+
+            <section class="menu__group menu__group--coffee">
+                <h2>커피</h2>
+                <div class="cards">
+                    <article class="card">
+                        <img class="card__image" src="../image/coffee_americano.png" alt="아메리카노">
+                        <h3 class="card__name">아메리카노</h3>
+                        <p class="card__english">Iced Americano</p>
+                        <p class="card__text">얼음과 함께 깔끔하게 마시는 커피</p>
+                    </article>
+                    <article class="card">
+                        <img class="card__image" src="../image/coffee_latte.png" alt="카페라떼">
+                        <h3 class="card__name">카페라떼</h3>
+                        <p class="card__english">Cafe Latte</p>
+                        <p class="card__text">커피와 우유가 부드럽게 섞인 라떼</p>
+                    </article>
+                    <article class="card">
+                        <img class="card__image" src="../image/coffee_vanilla.png" alt="바닐라 라떼">
+                        <h3 class="card__name">바닐라 라떼</h3>
+                        <p class="card__english">Vanilla Latte</p>
+                        <p class="card__text">바닐라 향 라떼에 크림을 올렸어요</p>
+                    </article>
+                    <article class="card">
+                        <span class="card__badge">NEW</span>
+                        <img class="card__image" src="../image/coffee_caramel.png" alt="카라멜 마키아또">
+                        <h3 class="card__name">카라멜 마키아또</h3>
+                        <p class="card__english">Caramel Macchiato</p>
+                        <p class="card__text">크림 위에 카라멜을 듬뿍 뿌렸어요</p>
+                    </article>
+                    <article class="card">
+                        <img class="card__image" src="../image/coffee_mocha.png" alt="카페모카">
+                        <h3 class="card__name">카페모카</h3>
+                        <p class="card__english">Cafe Mocha</p>
+                        <p class="card__text">따뜻한 우유에 초콜릿을 녹였어요</p>
+                    </article>
+                    <article class="card">
+                        <img class="card__image" src="../image/coffee_cappuccino.png" alt="카푸치노">
+                        <h3 class="card__name">카푸치노</h3>
+                        <p class="card__english">Cappuccino</p>
+                        <p class="card__text">우유 거품 위에 시나몬을 톡톡</p>
+                    </article>
+                </div>
+            </section>
+
+            <section class="menu__group menu__group--smoothie">
+                <h2>스무디</h2>
+                <div class="cards">
+                    <article class="card">
+                        <span class="card__badge">NEW</span>
+                        <img class="card__image" src="../image/smoothie_strawberry.png" alt="딸기 스무디">
+                        <h3 class="card__name">딸기 스무디</h3>
+                        <p class="card__english">Strawberry Smoothie</p>
+                        <p class="card__text">딸기를 통째로 갈아 새콤달콤해요</p>
+                    </article>
+                    <article class="card">
+                        <img class="card__image" src="../image/smoothie_mango.png" alt="망고 스무디">
+                        <h3 class="card__name">망고 스무디</h3>
+                        <p class="card__english">Mango Smoothie</p>
+                        <p class="card__text">잘 익은 망고를 시원하게 갈았어요</p>
+                    </article>
+                    <article class="card">
+                        <img class="card__image" src="../image/smoothie_blueberry.png" alt="블루베리 스무디">
+                        <h3 class="card__name">블루베리 스무디</h3>
+                        <p class="card__english">Blueberry Smoothie</p>
+                        <p class="card__text">블루베리를 가득 넣었어요</p>
+                    </article>
+                    <article class="card">
+                        <img class="card__image" src="../image/smoothie_yogurt.png" alt="플레인 요거트 스무디">
+                        <h3 class="card__name">플레인 요거트 스무디</h3>
+                        <p class="card__english">Plain Yogurt Smoothie</p>
+                        <p class="card__text">요거트를 얼음과 함께 갈았어요</p>
+                    </article>
+                </div>
+            </section>
+
+            <section class="menu__group menu__group--tea">
+                <h2>티</h2>
+                <div class="cards">
+                    <article class="card">
+                        <img class="card__image" src="../image/tea_earlgrey.png" alt="얼그레이">
+                        <h3 class="card__name">얼그레이</h3>
+                        <p class="card__english">Earl Grey</p>
+                        <p class="card__text">은은한 베르가못 향이 나는 홍차</p>
+                    </article>
+                    <article class="card">
+                        <img class="card__image" src="../image/tea_chamomile.png" alt="캐모마일">
+                        <h3 class="card__name">캐모마일</h3>
+                        <p class="card__english">Chamomile</p>
+                        <p class="card__text">저녁에 어울리는 편안한 꽃 향</p>
+                    </article>
+                    <article class="card">
+                        <img class="card__image" src="../image/tea_green.png" alt="녹차">
+                        <h3 class="card__name">녹차</h3>
+                        <p class="card__english">Green Tea</p>
+                        <p class="card__text">맑고 산뜻한 맛의 우리 녹차</p>
+                    </article>
+                    <article class="card">
+                        <span class="card__badge">NEW</span>
+                        <img class="card__image" src="../image/tea_yuja.png" alt="유자차">
+                        <h3 class="card__name">유자차</h3>
+                        <p class="card__english">Yuja Tea</p>
+                        <p class="card__text">유자청을 넉넉히 넣어 달콤해요</p>
+                    </article>
+                </div>
+            </section>
+
+            <section class="menu__group menu__group--side">
+                <h2>사이드</h2>
+                <div class="cards">
+                    <article class="card">
+                        <img class="card__image" src="../image/side_croissant.png" alt="크루아상">
+                        <h3 class="card__name">크루아상</h3>
+                        <p class="card__english">Croissant</p>
+                        <p class="card__text">겉은 바삭하고 속은 촉촉해요</p>
+                    </article>
+                    <article class="card">
+                        <img class="card__image" src="../image/side_salt.png" alt="소금빵">
+                        <h3 class="card__name">소금빵</h3>
+                        <p class="card__english">Salt Bread</p>
+                        <p class="card__text">버터 빵 위에 굵은 소금을 솔솔</p>
+                    </article>
+                    <article class="card">
+                        <img class="card__image" src="../image/side_bagel.png" alt="연어 베이글">
+                        <h3 class="card__name">연어 베이글</h3>
+                        <p class="card__english">Salmon Bagel</p>
+                        <p class="card__text">연어와 크림치즈로 든든한 한 끼</p>
+                    </article>
+                    <article class="card">
+                        <img class="card__image" src="../image/side_cookie.png" alt="초코칩 쿠키">
+                        <h3 class="card__name">초코칩 쿠키</h3>
+                        <p class="card__english">Chocolate Chip Cookie</p>
+                        <p class="card__text">커다란 초콜릿이 콕콕 박혔어요</p>
+                    </article>
+                </div>
+            </section>
+
+            <section class="menu__group menu__group--bingsu">
+                <h2>빙수</h2>
+                <div class="cards">
+                    <article class="card">
+                        <img class="card__image" src="../image/bingsu_redbean.png" alt="팥빙수">
+                        <h3 class="card__name">팥빙수</h3>
+                        <p class="card__english">Red Bean Bingsu</p>
+                        <p class="card__text">달콤한 팥과 쫄깃한 떡을 올렸어요</p>
+                    </article>
+                    <article class="card">
+                        <img class="card__image" src="../image/bingsu_mango.png" alt="망고 빙수">
+                        <h3 class="card__name">망고 빙수</h3>
+                        <p class="card__english">Mango Bingsu</p>
+                        <p class="card__text">큼직한 망고를 산처럼 쌓았어요</p>
+                    </article>
+                    <article class="card">
+                        <span class="card__badge">NEW</span>
+                        <img class="card__image" src="../image/bingsu_strawberry.png" alt="딸기 빙수">
+                        <h3 class="card__name">딸기 빙수</h3>
+                        <p class="card__english">Strawberry Bingsu</p>
+                        <p class="card__text">제철 딸기를 듬뿍 올렸어요</p>
+                    </article>
+                    <article class="card">
+                        <img class="card__image" src="../image/bingsu_greentea.png" alt="녹차 빙수">
+                        <h3 class="card__name">녹차 빙수</h3>
+                        <p class="card__english">Green Tea Bingsu</p>
+                        <p class="card__text">쌉싸름한 녹차 얼음과 달콤한 팥</p>
+                    </article>
+                </div>
+            </section>
+
+            <section class="menu__group menu__group--cake">
+                <h2>케이크</h2>
+                <div class="cards">
+                    <article class="card">
+                        <img class="card__image" src="../image/cake_strawberry.png" alt="딸기 생크림 케이크">
+                        <h3 class="card__name">딸기 생크림 케이크</h3>
+                        <p class="card__english">Strawberry Cream Cake</p>
+                        <p class="card__text">딸기와 생크림을 가득 채웠어요</p>
+                    </article>
+                    <article class="card">
+                        <img class="card__image" src="../image/cake_choco.png" alt="초코 케이크">
+                        <h3 class="card__name">초코 케이크</h3>
+                        <p class="card__english">Chocolate Cake</p>
+                        <p class="card__text">진한 초콜릿을 층층이 쌓았어요</p>
+                    </article>
+                    <article class="card">
+                        <img class="card__image" src="../image/cake_cheese.png" alt="치즈 케이크">
+                        <h3 class="card__name">치즈 케이크</h3>
+                        <p class="card__english">Cheesecake</p>
+                        <p class="card__text">꾸덕한 치즈에 블루베리를 올렸어요</p>
+                    </article>
+                    <article class="card">
+                        <img class="card__image" src="../image/cake_carrot.png" alt="당근 케이크">
+                        <h3 class="card__name">당근 케이크</h3>
+                        <p class="card__english">Carrot Cake</p>
+                        <p class="card__text">당근 시트에 크림치즈를 발랐어요</p>
+                    </article>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- 바닥글: 모든 페이지가 같다 -->
+    <footer class="footer">
+        <div class="wrap footer__inner">
+            <div>
+                <p class="footer__name">카페이름</p>
+                <address>주소와 전화번호는 정해지면 적습니다.</address>
+                <p><small>프론트엔드 18기 팀 프로젝트로 만든 가상의 카페입니다.</small></p>
+            </div>
+            <ul class="footer__links">
+                <li><a href="./brand.html#franchise">가맹 안내</a></li>
+                <li><a href="./store.html">매장 찾기</a></li>
+                <li><a href="./login.html">로그인</a></li>
+                <li><a href="./join.html">회원가입</a></li>
+            </ul>
+        </div>
+    </footer>
+</body>
+
+</html>

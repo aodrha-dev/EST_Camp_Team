@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="카페이름의 보온병, 티백, 머그컵, 원두 등 MD 상품입니다.">
+    <title>MD 상품 | 카페이름</title>
+
+    <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="../css/index.css">
+</head>
+
+<body>
+    <!-- 머리글: 모든 페이지가 같다 -->
+    <header class="header">
+        <div class="wrap header__inner">
+            <p class="header__logo"><a href="../index.html">카페이름</a></p>
+
+            <!-- 휴대폰 메뉴: 체크하면 아래 nav 가 열린다 -->
+            <input class="header__check visually-hidden" type="checkbox" id="menuToggle">
+            <label class="header__toggle" for="menuToggle"><span class="header__icon"></span>메뉴</label>
+
+            <nav class="header__nav" aria-label="주요 메뉴">
+                <ul>
+                    <li><a href="./menu.html">메뉴</a></li>
+                    <li><a class="is-active" href="./md.html">MD 상품</a></li>
+                    <li><a href="./brand.html">브랜드 소개</a></li>
+                    <li><a href="./store.html">매장 찾기</a></li>
+                </ul>
+            </nav>
+
+            <div class="header__user">
+                <a href="./login.html">로그인</a>
+                <a class="header__join" href="./join.html">회원가입</a>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <div class="wrap title">
+            <div class="title__picture">
+                <img src="../image/md_bottle.png" alt="">
+                <img src="../image/md_mug.png" alt="">
+            </div>
+            <h1>MD 상품</h1>
+            <p>집과 사무실에서도 카페의 시간을 이어가세요.</p>
+        </div>
+
+        <div class="wrap goods">
+            <div class="cards cards--three">
+                <article class="card">
+                    <span class="card__badge">NEW</span>
+                    <img class="card__image" src="../image/md_bottle.png" alt="보온병">
+                    <h2 class="card__name">보온병</h2>
+                    <p class="card__english">Vacuum Bottle</p>
+                    <p class="card__text">따뜻한 음료를 들고 다니기 좋아요</p>
+                </article>
+                <article class="card">
+                    <span class="card__badge">NEW</span>
+                    <img class="card__image" src="../image/md_teabag.png" alt="티백 세트">
+                    <h2 class="card__name">티백 세트</h2>
+                    <p class="card__english">Tea Bag Set</p>
+                    <p class="card__text">세 가지 차를 한 상자에 담았어요</p>
+                </article>
+                <article class="card">
+                    <img class="card__image" src="../image/md_mug.png" alt="머그컵">
+                    <h2 class="card__name">머그컵</h2>
+                    <p class="card__english">Mug</p>
+                    <p class="card__text">두툼하고 손에 잘 잡히는 컵</p>
+                </article>
+                <article class="card">
+                    <img class="card__image" src="../image/md_beans.png" alt="원두">
+                    <h2 class="card__name">원두</h2>
+                    <p class="card__english">Coffee Beans</p>
+                    <p class="card__text">매장에서 쓰는 원두를 집에서도</p>
+                </article>
+                <article class="card">
+                    <img class="card__image" src="../image/md_dripbag.png" alt="드립백">
+                    <h2 class="card__name">드립백</h2>
+                    <p class="card__english">Drip Bag Coffee</p>
+                    <p class="card__text">뜨거운 물만 부으면 완성돼요</p>
+                </article>
+                <article class="card">
+                    <img class="card__image" src="../image/md_ecobag.png" alt="에코백">
+                    <h2 class="card__name">에코백</h2>
+                    <p class="card__english">Eco Bag</p>
+                    <p class="card__text">책도 장 본 것도 넉넉히 들어가요</p>
+                </article>
+            </div>
+        </div>
+    </main>
+
+    <!-- 바닥글: 모든 페이지가 같다 -->
+    <footer class="footer">
+        <div class="wrap footer__inner">
+            <div>
+                <p class="footer__name">카페이름</p>
+                <address>주소와 전화번호는 정해지면 적습니다.</address>
+                <p><small>프론트엔드 18기 팀 프로젝트로 만든 가상의 카페입니다.</small></p>
+            </div>
+            <ul class="footer__links">
+                <li><a href="./brand.html#franchise">가맹 안내</a></li>
+                <li><a href="./store.html">매장 찾기</a></li>
+                <li><a href="./login.html">로그인</a></li>
+                <li><a href="./join.html">회원가입</a></li>
+            </ul>
+        </div>
+    </footer>
+</body>
+
+</html>

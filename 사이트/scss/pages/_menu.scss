@@ -1,0 +1,93 @@
+@use "../abstracts" as a;
+
+// ==================================================
+// 메뉴 탭: 주소 뒤의 #coffee 와 :target 으로 움직인다
+// ==================================================
+.menu {
+    position: relative;
+    padding-bottom: a.space(10);
+}
+
+// 눈에 안 보이는 표시점. 고정된 머리글에 가리지 않게 조금 위에 둔다.
+.menu__anchor {
+    position: absolute;
+    top: -(a.$header-small + 16px);
+    left: 0;
+
+    @include a.from(a.$desktop) {
+        top: -(a.$header-large + 16px);
+    }
+}
+
+.tabs {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    width: min(100%, 910px);
+    margin: 0 auto a.space(5);
+    padding: 1px 0 0 1px;
+
+    @include a.from(a.$desktop) {
+        grid-template-columns: repeat(7, 1fr);
+    }
+}
+
+.tabs__link {
+    display: block;
+    margin: -1px 0 0 -1px;
+    padding: a.space(1.5) 0;
+    border: 1px solid a.$color-line;
+    text-align: center;
+    text-decoration: none;
+
+    &:hover {
+        background-color: a.$color-pale;
+    }
+}
+
+%tab-active {
+    background-color: a.$color-main;
+    font-weight: 700;
+}
+
+%tab-normal {
+    background-color: a.$color-white;
+    font-weight: 400;
+}
+
+// 처음에는 '전체'가 켜져 있고 모든 묶음이 보인다.
+.tabs__link--all {
+    @extend %tab-active;
+}
+
+// 분류를 하나 고르면 '전체'를 끄고 모든 묶음을 숨긴다.
+.menu__anchor--filter:target ~ .tabs .tabs__link--all {
+    @extend %tab-normal;
+}
+
+.menu__anchor--filter:target ~ .menu__group {
+    display: none;
+}
+
+// 그다음 고른 묶음과 탭만 다시 켠다.
+@each $name in a.$categories {
+    ##{$name}:target ~ .menu__group--#{$name} {
+        display: block;
+    }
+
+    ##{$name}:target ~ .tabs .tabs__link--#{$name} {
+        @extend %tab-active;
+    }
+}
+
+.menu__group {
+    margin-bottom: a.space(7);
+
+    h2 {
+        margin-bottom: a.space(3);
+        font-size: 2rem;
+    }
+}
+
+.goods {
+    padding: a.space(2) 0 a.space(10);
+}

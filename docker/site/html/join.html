@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="카페이름 회원가입 페이지입니다.">
+    <title>회원가입 | 카페이름</title>
+
+    <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="../css/index.css">
+    <script defer src="../script.js"></script>
+</head>
+
+<body>
+    <!-- 머리글: 모든 페이지가 같다 -->
+    <header class="header">
+        <div class="wrap header__inner">
+            <p class="header__logo"><a href="../index.html">카페이름</a></p>
+
+            <!-- 휴대폰 메뉴: 체크하면 아래 nav 가 열린다 -->
+            <input class="header__check visually-hidden" type="checkbox" id="menuToggle">
+            <label class="header__toggle" for="menuToggle"><span class="header__icon"></span>메뉴</label>
+
+            <nav class="header__nav" aria-label="주요 메뉴">
+                <ul>
+                    <li><a href="./menu.html">메뉴</a></li>
+                    <li><a href="./md.html">MD 상품</a></li>
+                    <li><a href="./brand.html">브랜드 소개</a></li>
+                    <li><a href="./store.html">매장 찾기</a></li>
+                </ul>
+            </nav>
+
+            <div class="header__user">
+                <a href="./login.html">로그인</a>
+                <a class="header__join" href="./join.html">회원가입</a>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <div class="wrap title">
+            <h1>회원가입</h1>
+        </div>
+
+        <div class="wrap">
+            <form class="form" method="post" data-message="입력을 확인했습니다. 아직 서버가 없어서 실제로 가입되지는 않습니다.">
+                <div class="form__group">
+                    <label for="userId">아이디</label>
+                    <input type="text" id="userId" name="userId" required minlength="4" maxlength="20">
+                    <p class="form__help">4자 이상 20자 이하로 적어 주세요.</p>
+                </div>
+                <div class="form__group">
+                    <label for="userPassword">비밀번호</label>
+                    <input type="password" id="userPassword" name="userPassword" required minlength="8">
+                    <p class="form__help">8자 이상으로 적어 주세요.</p>
+                </div>
+                <div class="form__group">
+                    <label for="userName">이름</label>
+                    <input type="text" id="userName" name="userName" required>
+                </div>
+                <div class="form__group">
+                    <label for="userEmail">이메일</label>
+                    <input type="email" id="userEmail" name="userEmail" autocomplete="email" required>
+                </div>
+                <button class="button form__button" type="submit">회원가입</button>
+                <p class="form__message" role="status"></p>
+            </form>
+            <p class="form__link">이미 회원이신가요? <a href="./login.html">로그인</a></p>
+        </div>
+    </main>
+
+    <!-- 바닥글: 모든 페이지가 같다 -->
+    <footer class="footer">
+        <div class="wrap footer__inner">
+            <div>
+                <p class="footer__name">카페이름</p>
+                <address>주소와 전화번호는 정해지면 적습니다.</address>
+                <p><small>프론트엔드 18기 팀 프로젝트로 만든 가상의 카페입니다.</small></p>
+            </div>
+            <ul class="footer__links">
+                <li><a href="./brand.html#franchise">가맹 안내</a></li>
+                <li><a href="./store.html">매장 찾기</a></li>
+                <li><a href="./login.html">로그인</a></li>
+                <li><a href="./join.html">회원가입</a></li>
+            </ul>
+        </div>
+    </footer>
+</body>
+
+</html>

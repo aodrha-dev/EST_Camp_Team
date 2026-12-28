@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>체크 상자로 여는 메뉴</title>
+
+    <!--
+        원본: scss/layout/_header.scss, index.html
+        핵심: 체크 상자가 켜짐과 꺼짐을 기억하고, CSS 가 :checked 로 읽는다.
+
+        바꿔 보기 (고치고 저장한 뒤 새로 고침)
+        1. input 을 nav 뒤로 옮겨 본다. 왜 안 열릴까?
+        2. ~ 를 + 로 바꿔 본다. 왜 안 열릴까?
+        3. label 의 for 값을 다르게 적어 본다.
+    -->
+    <style>
+        /* 처음에는 메뉴를 숨긴다. */
+        .menu {
+            display: none;
+            padding: 16px;
+            background-color: #a8d8c8;
+        }
+
+        /* 체크된 input 의 "뒤에 있는 형제" 중 .menu 를 보여 준다. */
+        .check:checked ~ .menu {
+            display: block;
+        }
+
+        .label {
+            display: inline-block;
+            padding: 12px 20px;
+            background-color: #17414a;
+            color: #ffffff;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>체크 상자로 여는 메뉴</h1>
+    <input class="check" type="checkbox" id="menuToggle">
+
+    <!-- for 와 input 의 id 가 같아서, 글자를 눌러도 체크된다. -->
+    <label class="label" for="menuToggle">메뉴</label>
+
+    <nav class="menu">
+        <ul>
+            <li><a href="#">커피</a></li>
+            <li><a href="#">빙수</a></li>
+        </ul>
+    </nav>
+</body>
+
+</html>

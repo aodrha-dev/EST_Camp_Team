@@ -1,0 +1,50 @@
+@use "../abstracts" as a;
+
+// 안쪽 페이지 맨 위의 제목 영역
+.title {
+    padding: a.space(5) 0 a.space(4);
+    text-align: center;
+
+    h1 {
+        font-size: 2.5rem;
+    }
+
+    p {
+        color: a.$color-text;
+    }
+
+    @include a.from(a.$desktop) {
+        padding: a.space(6) 0 a.space(5);
+
+        h1 {
+            font-size: 3.5rem;
+        }
+    }
+}
+
+// 비스듬한 알약 모양 바탕 위에 그림 두 개를 올린다.
+.title__picture {
+    @include a.flex-center;
+
+    position: relative;
+    width: 200px;
+    height: 150px;
+    margin: 0 auto a.space(2);
+
+    &::before {
+        content: "";
+        position: absolute;
+        top: 30px;
+        left: 0;
+        width: 200px;
+        height: 90px;
+        border-radius: 999px;
+        background-color: a.$color-main;
+        transform: rotate(-32deg);
+    }
+
+    img {
+        position: relative;
+        width: 100px;
+    }
+}

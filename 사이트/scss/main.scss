@@ -1,0 +1,7 @@
+// 이 파일만 CSS 로 바꾼다.
+// 명령: sass scss/main.scss css/index.css --no-source-map
+// 뒤에 있는 것이 앞의 것을 덮어쓰므로 pages 가 맨 뒤에 온다.
+@use "base";
+@use "layout";
+@use "components";
+@use "pages";

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>폼 검사와 안내 글</title>
+
+    <!--
+        원본: html/join.html, script.js
+        핵심: 검사는 HTML 속성이 하고, JavaScript 는 통과한 뒤의 일만 한다.
+
+        바꿔 보기 (고치고 저장한 뒤 새로 고침)
+        1. 빈칸으로 단추를 눌러 본다. 누가 막았을까?
+        2. minlength 를 지우고 한 글자만 적어 보낸다.
+        3. event.preventDefault() 줄을 지운다. 안내 글이 어떻게 될까?
+        4. data-message 의 글을 바꾼다.
+    -->
+    <style>
+        label,
+        input {
+            display: block;
+            margin-bottom: 8px;
+        }
+
+        .message {
+            color: #b23a2a;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>폼 검사와 안내 글</h1>
+    <form class="form" data-message="입력을 확인했습니다.">
+        <label for="userId">아이디 (4자 이상)</label>
+        <input type="text" id="userId" name="userId" required minlength="4">
+        <button type="submit">보내기</button>
+
+        <!-- 글이 바뀌면 화면 읽기 프로그램이 읽어 준다. -->
+        <p class="message" role="status"></p>
+    </form>
+
+    <script>
+        // 1. 다룰 요소를 찾는다.
+        const form = document.querySelector(".form");
+        const message = document.querySelector(".message");
+
+        // 2. 폼을 보낼 때 할 일을 적는다. 검사를 통과해야 여기까지 온다.
+        form.addEventListener("submit", function (event) {
+            event.preventDefault(); // 3. 페이지가 새로 열리는 것을 막는다.
+            message.textContent = form.dataset.message; // 4. data-message 의 글을 넣는다.
+        });
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,9 @@
+@use "../abstracts" as a;
+
+.button {
+    @include a.button-base(a.$color-dark, a.$color-white);
+}
+
+.button--light {
+    @include a.button-base(a.$color-white, a.$color-dark);
+}

@@ -1,0 +1,248 @@
+@use "../abstracts" as a;
+
+// ==================================================
+// 1. 배너 슬라이드: 움직임은 Bootstrap 캐러셀이 맡고 여기서는 모양만 꾸민다
+// ==================================================
+.hero__slide--1 {
+    background-color: a.$color-main;
+}
+
+.hero__slide--2 {
+    background-color: a.$color-tile;
+    color: a.$color-white;
+}
+
+.hero__slide--3 {
+    background-color: a.$color-soft;
+}
+
+.hero__inner {
+    display: grid;
+    justify-content: center;
+    align-items: center;
+    padding: a.space(5) 0 a.space(9);
+    text-align: center;
+
+    @include a.from(a.$desktop) {
+        grid-template-columns: 1fr 1fr;
+        min-height: 640px;
+        padding: a.space(3) a.space(8) a.space(7);
+        text-align: left;
+    }
+}
+
+.hero__title {
+    margin-bottom: a.space(2);
+    font-size: clamp(2.5rem, 5vw, 4.75rem);
+    line-height: 1.12;
+}
+
+.hero__text {
+    margin-bottom: a.space(3);
+    font-size: 1.125rem;
+}
+
+.hero__image {
+    width: min(100%, 280px);
+    margin: 0 auto;
+
+    @include a.from(a.$desktop) {
+        width: min(100%, 580px);
+    }
+}
+
+.hero__arrow {
+    @include a.flex-center;
+
+    position: absolute;
+    bottom: a.space(1.5);
+    z-index: 1;
+    width: 44px;
+    height: 44px;
+    border: 0;
+    border-radius: 50%;
+    background-color: a.$color-white;
+    color: a.$color-dark;
+    font-size: 1.25rem;
+    font-weight: 700;
+    cursor: pointer;
+
+    @include a.from(a.$desktop) {
+        top: calc(50% - 22px);
+    }
+}
+
+.hero__arrow--prev {
+    left: a.space(2);
+}
+
+.hero__arrow--next {
+    right: a.space(2);
+}
+
+// Bootstrap 의 점 모양(가는 막대)을 동그라미로 바꾼다.
+.hero__dots .hero__dot {
+    width: 14px;
+    height: 14px;
+    margin: a.space(1);
+    border: 2px solid a.$color-dark;
+    border-radius: 50%;
+    background-color: a.$color-white;
+    opacity: 1;
+}
+
+// 켜진 점은 바탕색과 상관없이 보이도록 색이 아니라 길이로 구분한다.
+.hero__dots .active {
+    width: 40px;
+    border-radius: 999px;
+}
+
+// ==================================================
+// 2. 추천 메뉴: 빈틈없이 붙인 색 타일
+// ==================================================
+.tiles {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+
+    @include a.from(a.$desktop) {
+        grid-template-columns: repeat(4, 1fr);
+    }
+}
+
+.tile {
+    display: block;
+    height: 100%;
+    padding: a.space(3) a.space(1) a.space(4);
+    background-color: a.$color-soft;
+    text-align: center;
+    text-decoration: none;
+
+    img {
+        width: min(80%, 240px);
+        margin: 0 auto a.space(1);
+        transition: transform .3s;
+    }
+
+    &:hover img {
+        transform: scale(1.08);
+    }
+
+    &:focus-visible {
+        outline-offset: -6px;
+    }
+
+    @include a.from(a.$desktop) {
+        padding: a.space(6) a.space(2) a.space(7);
+    }
+}
+
+// 8개를 한 묶음으로 색을 섞는다.
+.tiles li:nth-child(8n + 1) .tile,
+.tiles li:nth-child(8n + 4) .tile,
+.tiles li:nth-child(8n + 7) .tile {
+    background-color: a.$color-main;
+}
+
+.tiles li:nth-child(8n + 3) .tile,
+.tiles li:nth-child(8n + 6) .tile {
+    background-color: a.$color-tile;
+    color: a.$color-white;
+}
+
+.tile__name {
+    font-size: 1.375rem;
+
+    @include a.from(a.$desktop) {
+        font-size: 2rem;
+    }
+}
+
+.tile__english {
+    font-size: .875rem;
+}
+
+.recommend__title {
+    padding: a.space(7) 0 a.space(4);
+    font-size: 2.25rem;
+    text-align: center;
+}
+
+// ==================================================
+// 3. 가맹 배너: 말풍선
+// ==================================================
+.franchise {
+    padding: a.space(10) 0;
+    background-color: a.$color-pale;
+}
+
+.franchise__bubble {
+    position: relative;
+    width: min(100% - 32px, 940px);
+    margin: 0 auto;
+    padding: a.space(6) a.space(3);
+    border-radius: a.space(5);
+    background-color: a.$color-white;
+    text-align: center;
+
+    h2 {
+        margin: a.space(1) 0 a.space(3);
+        font-size: clamp(1.75rem, 4vw, 2.75rem);
+    }
+
+    p {
+        color: a.$color-text;
+    }
+
+    // 말풍선 꼬리: 45도 돌린 네모
+    &::after {
+        content: "";
+        position: absolute;
+        bottom: -14px;
+        left: calc(50% - 14px);
+        width: 28px;
+        height: 28px;
+        background-color: a.$color-white;
+        transform: rotate(45deg);
+    }
+
+    @include a.from(a.$desktop) {
+        padding: a.space(7) a.space(8);
+        border-radius: 999px;
+    }
+}
+
+// ==================================================
+// 4. 소식
+// ==================================================
+.news {
+    padding: a.space(8) 0 a.space(10);
+
+    h2 {
+        margin-bottom: a.space(3);
+        font-size: 2.25rem;
+        text-align: center;
+    }
+
+    li {
+        display: grid;
+        padding: a.space(2.5) 0;
+        border-top: 1px solid a.$color-line;
+
+        @include a.from(a.$desktop) {
+            grid-template-columns: 160px 1fr;
+        }
+    }
+
+    li:last-child {
+        border-bottom: 1px solid a.$color-line;
+    }
+}
+
+.news__date {
+    color: a.$color-text;
+}
+
+.news__subject {
+    font-size: 1.125rem;
+    font-weight: 700;
+}

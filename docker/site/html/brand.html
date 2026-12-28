@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="카페이름의 이야기와 가맹 안내입니다.">
+    <title>브랜드 소개 | 카페이름</title>
+
+    <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="../css/index.css">
+</head>
+
+<body>
+    <!-- 머리글: 모든 페이지가 같다 -->
+    <header class="header">
+        <div class="wrap header__inner">
+            <p class="header__logo"><a href="../index.html">카페이름</a></p>
+
+            <!-- 휴대폰 메뉴: 체크하면 아래 nav 가 열린다 -->
+            <input class="header__check visually-hidden" type="checkbox" id="menuToggle">
+            <label class="header__toggle" for="menuToggle"><span class="header__icon"></span>메뉴</label>
+
+            <nav class="header__nav" aria-label="주요 메뉴">
+                <ul>
+                    <li><a href="./menu.html">메뉴</a></li>
+                    <li><a href="./md.html">MD 상품</a></li>
+                    <li><a class="is-active" href="./brand.html">브랜드 소개</a></li>
+                    <li><a href="./store.html">매장 찾기</a></li>
+                </ul>
+            </nav>
+
+            <div class="header__user">
+                <a href="./login.html">로그인</a>
+                <a class="header__join" href="./join.html">회원가입</a>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <div class="wrap title">
+            <h1>브랜드 소개</h1>
+            <p>누구나 편하게 들르는 동네 카페를 만듭니다.</p>
+        </div>
+
+        <section class="wrap story">
+            <div class="story__picture">
+                <img src="../image/coffee_americano.png" alt="아메리카노">
+                <img src="../image/side_croissant.png" alt="크루아상">
+            </div>
+            <div>
+                <h2>한 잔도, 한 조각도 편하게</h2>
+                <p>카페이름은 커피 한 잔을 마시러 왔다가 빙수도 나눠 먹고, 마음에 드는 컵도 하나 골라 갈 수 있는 카페입니다. 메뉴는 고르기 쉽게, 자리는 오래 앉기 편하게 준비합니다.</p>
+            </div>
+        </section>
+
+        <section class="guide" id="franchise">
+            <div class="wrap">
+                <h2>가맹 안내</h2>
+                <ol class="guide__steps">
+                    <li>
+                        <h3>1. 상담</h3>
+                        <p>원하는 지역과 예산을 함께 이야기합니다.</p>
+                    </li>
+                    <li>
+                        <h3>2. 자리 찾기</h3>
+                        <p>주변을 살펴보고 알맞은 자리를 고릅니다.</p>
+                    </li>
+                    <li>
+                        <h3>3. 교육과 공사</h3>
+                        <p>메뉴 만드는 법을 배우고 매장을 꾸밉니다.</p>
+                    </li>
+                    <li>
+                        <h3>4. 문 열기</h3>
+                        <p>첫 영업일을 함께 준비합니다.</p>
+                    </li>
+                </ol>
+                <p>가맹 문의 연락처는 정해지면 적습니다.</p>
+            </div>
+        </section>
+    </main>
+
+    <!-- 바닥글: 모든 페이지가 같다 -->
+    <footer class="footer">
+        <div class="wrap footer__inner">
+            <div>
+                <p class="footer__name">카페이름</p>
+                <address>주소와 전화번호는 정해지면 적습니다.</address>
+                <p><small>프론트엔드 18기 팀 프로젝트로 만든 가상의 카페입니다.</small></p>
+            </div>
+            <ul class="footer__links">
+                <li><a href="./brand.html#franchise">가맹 안내</a></li>
+                <li><a href="./store.html">매장 찾기</a></li>
+                <li><a href="./login.html">로그인</a></li>
+                <li><a href="./join.html">회원가입</a></li>
+            </ul>
+        </div>
+    </footer>
+</body>
+
+</html>

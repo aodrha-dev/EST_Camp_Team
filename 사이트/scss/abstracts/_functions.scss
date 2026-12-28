@@ -1,0 +1,6 @@
+@use "variables" as vars;
+
+// space(3) 은 8px * 3 = 24px
+@function space($step) {
+    @return vars.$space * $step;
+}

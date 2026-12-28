@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>테두리를 겹친 카드</title>
+
+    <!--
+        원본: scss/components/_card.scss
+        핵심: 카드를 위와 왼쪽으로 1px 씩 당기면 이웃한 두 선이 한 줄로 겹친다.
+
+        바꿔 보기 (고치고 저장한 뒤 새로 고침)
+        1. margin 줄을 지우고 선 굵기를 견준다.
+        2. border 를 6px 로 키우고 margin 은 그대로 둔다. 무엇이 어긋날까?
+        3. repeat(2, 1fr) 을 repeat(3, 1fr) 로 바꾼다.
+        4. position: relative 를 지운다. 딱지가 어디로 갈까?
+    -->
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            /* 당겨진 1px 만큼 되돌려 바깥 선이 잘리지 않게 한다. */
+            padding: 1px 0 0 1px;
+        }
+
+        .card {
+            position: relative;
+            margin: -1px 0 0 -1px;
+            padding: 32px 16px;
+            border: 1px solid #17414a;
+            text-align: center;
+        }
+
+        /* 딱지: 카드 위쪽 선의 한가운데에 걸친다. */
+        .badge {
+            position: absolute;
+            top: 0;
+            left: 50%;
+            padding: 0 12px;
+            background-color: #a8d8c8;
+            transform: translate(-50%, -50%);
+        }
+    </style>
+</head>
+
+<body>
+    <h1>테두리를 겹친 카드</h1>
+    <div class="cards">
+        <article class="card"><span class="badge">NEW</span><h2>아메리카노</h2></article>
+        <article class="card"><h2>카페라떼</h2></article>
+        <article class="card"><h2>유자차</h2></article>
+        <article class="card"><h2>녹차</h2></article>
+    </div>
+</body>
+
+</html>

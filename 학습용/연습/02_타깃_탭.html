@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>주소로 여는 탭</title>
+
+    <!--
+        원본: scss/pages/_menu.scss, html/menu.html
+        핵심: 주소 끝의 #이름 과 id 가 같은 요소를 CSS 가 :target 으로 찾는다.
+
+        바꿔 보기 (고치고 저장한 뒤 새로 고침)
+        1. 탭을 누르면서 주소창 끝이 어떻게 바뀌는지 본다.
+        2. 주소 끝에 #cake 를 직접 적고 Enter 를 누른다.
+        3. 뒤로 가기를 눌러 본다.
+        4. "차" 탭을 하나 더 만든다. 고칠 곳은 몇 군데일까? (답: 표시점, 링크, 묶음, CSS 네 곳)
+    -->
+    <style>
+        /* 1단계: 표시점이 하나라도 선택되면 모든 묶음을 숨긴다. */
+        .point:target ~ .group {
+            display: none;
+        }
+
+        /* 2단계: 고른 묶음만 다시 보여 준다. */
+        #coffee:target ~ .group--coffee {
+            display: block;
+        }
+
+        #cake:target ~ .group--cake {
+            display: block;
+        }
+
+        .group {
+            margin-top: 16px;
+            padding: 16px;
+            background-color: #fbdccb;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>주소로 여는 탭</h1>
+    <!-- 눈에 안 보이는 표시점. 묶음보다 앞에 있어야 ~ 로 고를 수 있다. -->
+    <span class="point" id="coffee"></span>
+    <span class="point" id="cake"></span>
+
+    <nav>
+        <!-- #all 이라는 표시점은 없다. 그래서 아무것도 숨기지 않고 전체가 보인다. -->
+        <a href="#all">전체</a>
+        <a href="#coffee">커피</a>
+        <a href="#cake">케이크</a>
+    </nav>
+
+    <section class="group group--coffee">
+        <h2>커피</h2>
+        <p>아메리카노, 카페라떼</p>
+    </section>
+    <section class="group group--cake">
+        <h2>케이크</h2>
+        <p>초코 케이크, 치즈 케이크</p>
+    </section>
+</body>
+
+</html>

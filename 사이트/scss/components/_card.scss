@@ -1,0 +1,77 @@
+@use "../abstracts" as a;
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    // 카드의 -1px 여백만큼 안쪽으로 되돌린다.
+    padding: 1px 0 0 1px;
+
+    @include a.from(a.$desktop) {
+        grid-template-columns: repeat(4, 1fr);
+    }
+}
+
+// MD 상품은 6개라 한 줄에 3개씩 놓는다.
+.cards--three {
+    @include a.from(a.$desktop) {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+.card {
+    position: relative;
+    // 이웃한 테두리가 두 줄로 보이지 않게 1px 씩 겹친다.
+    margin: -1px 0 0 -1px;
+    padding: a.space(5) a.space(1.5) a.space(4);
+    border: 1px solid a.$color-line;
+    text-align: center;
+
+    @include a.from(a.$desktop) {
+        padding: a.space(6) a.space(3) a.space(5);
+    }
+}
+
+.card__badge {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    padding: 0 a.space(1.75);
+    border-radius: 999px;
+    background-color: a.$color-main;
+    font-size: .8125rem;
+    font-weight: 700;
+    transform: translate(-50%, -50%);
+}
+
+.card__image {
+    width: min(100%, 220px);
+    margin: 0 auto a.space(2);
+    padding: a.space(3);
+    // 흰 컵이 흰 바탕에 묻히지 않게 연한 원을 깐다.
+    border-radius: 50%;
+    background-color: a.$color-soft;
+    transition: transform .3s;
+}
+
+.card:hover .card__image {
+    transform: translateY(-8px);
+}
+
+.card__name {
+    font-size: 1.25rem;
+
+    @include a.from(a.$desktop) {
+        font-size: 1.5rem;
+    }
+}
+
+.card__english {
+    color: a.$color-point;
+    font-size: .8125rem;
+}
+
+.card__text {
+    margin-top: a.space(1);
+    color: a.$color-text;
+    font-size: .875rem;
+}
