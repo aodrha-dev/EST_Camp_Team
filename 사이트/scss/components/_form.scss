@@ -14,14 +14,33 @@
         font-weight: 700;
     }
 
-    input {
+    input,
+    select {
         width: 100%;
         padding: a.space(1.5) a.space(2);
         border: 1px solid a.$color-text;
         border-radius: a.space(1);
         background-color: a.$color-white;
-        color: a.$color-dark;
+        color: a.$color-ink;
     }
+}
+
+// 생년월일: 고르는 칸 세 개를 나란히 놓는다.
+.form__birth {
+    margin: 0 0 a.space(2.5);
+    padding: 0;
+    border: 0;
+
+    legend {
+        margin-bottom: a.space(.5);
+        font-weight: 700;
+    }
+}
+
+.form__row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: a.space(1);
 }
 
 .form__help {

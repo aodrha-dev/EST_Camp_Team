@@ -1,15 +1,16 @@
 // ==================================================
-// 색 (아직 정해지지 않은 임시 색)
-// 색이 정해지면 여기 값만 바꾸고 다시 컴파일한다.
+// 색: 팀이 정한 다섯 색(main, dark, tile, soft, text)과 거기서 만든 색
+// 색을 바꿀 때는 여기 값만 바꾸고 다시 컴파일한다.
 // ==================================================
-$color-main: #a8d8c8; // 큰 배너, 누른 탭, 딱지
-$color-dark: #17414a; // 글자, 바닥글, 단추
-$color-tile: #1f6b6b; // 진한 타일
-$color-soft: #fbdccb; // 연한 타일, 가맹 배너
-$color-pale: #f1f8f5; // 아주 연한 바탕
-$color-text: #4a6468; // 설명 글자
-$color-point: #b23a2a; // 작은 강조 글자
-$color-line: #cfe0da; // 테두리
+$color-main: #a7a096; // 큰 배너, 누른 탭, 딱지
+$color-dark: #5c6148; // 바닥글, 단추
+$color-tile: #707357; // 진한 타일
+$color-soft: #e2d2c6; // 연한 타일, 가맹 배너
+$color-pale: #f8f5f2; // 아주 연한 바탕
+$color-text: #726e5a; // 설명 글자
+$color-point: #707357; // 작은 강조 글자
+$color-line: #d9d3cb; // 테두리
+$color-ink: #2f3225; // 글자
 $color-white: #ffffff;
 
 // 글꼴
